@@ -68,5 +68,9 @@ exports.login = async (req, res) => {
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
-  }
+  } 
+};
+// WHO AM I: GET /api/auth/me (must be logged in)
+exports.getMe = (req, res) => {
+  res.json(req.user);
 };
