@@ -13,6 +13,7 @@ app.use(express.json());
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "Lost & Found API running" });
 });
+app.use("/api/auth", require("./routes/authRoutes"));
 
 // Connect to MongoDB first, then start the server
 mongoose
